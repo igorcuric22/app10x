@@ -1,0 +1,148 @@
+import 'package:flutter/material.dart';
+import 'dart:math';
+import 'app_drawer.dart';
+
+
+
+class Zada2 extends StatefulWidget {
+  const Zada2({Key? key}) : super(key: key);
+
+  @override
+  _Zada2State createState() => _Zada2State();
+}
+
+class _Zada2State extends State<Zada2> {
+  final TextEditingController xController = TextEditingController();
+  final TextEditingController messageController = TextEditingController();
+
+  String result ="";
+
+  void calculate() {
+    final inputText = xController.text.trim();
+    final parts = inputText.split(' ');
+    final numbers = parts
+        .map((e) => double.tryParse(e))
+        .take(6)
+        .where((e) => e != null)
+        .cast<double>()
+        .toList();
+
+    String result = '';
+    for (int i = 0; i < numbers.length; i++) {
+      result += 'n${i + 1} = ${numbers[i]}\n';
+    }
+
+    setState(() {
+      messageController.text = result;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Zadatak 2'),
+        backgroundColor: Color.fromRGBO(127,127,127,.5), // RGB for Material Blue
+        ),
+      drawer: AppDrawer(),
+      body: Align(
+        alignment:Alignment.topCenter,
+        child: Padding(
+    padding: const EdgeInsets.only(top: 10),
+        
+        child: Container(
+          width: 300,
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color:Color.fromRGBO(0,255,255,1),
+            borderRadius: BorderRadius.circular(5),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                "Bohrov model i stanja "
+                " frekvencija i valna duljina fotona",
+                style: TextStyle(
+                  fontSize: 15,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+
+              Container(
+                
+                    height: 50, // Set your desired height here
+                    child: TextField(
+                        controller: xController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                        hintText: "Unesi stazu 1 ili 3",
+                        filled: true,
+                        fillColor: Colors.white,
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                        ),
+                        ),
+                    ),
+                    ),
+
+          
+              const SizedBox(height: 10),
+
+              const SizedBox(height:10),
+
+
+              SizedBox(
+                width: double.infinity,
+                height: 40,
+                child: ElevatedButton(
+                   // onPressed: calculateSinCos,
+                  onPressed: () {
+                      FocusScope.of(context).unfocus(); // Dismiss keyboard
+                       calculate(); // Perform calculation
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.red,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text(
+                    "Izracunaj",
+                    style: TextStyle(fontSize: 18),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+
+            Container(
+                height: 250, // Adjust height for 5 rows (approx 30px each)
+                child: SingleChildScrollView(
+                    child: TextField(
+                    controller: messageController,
+                    minLines: 9,
+                    maxLines: null,
+                    keyboardType: TextInputType.multiline,
+                    decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        labelText: 'Output',
+                    ),
+                    ),
+                ),
+                ),
+
+            ],
+          ),
+        ),
+      ),),
+    );
+  }  
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+
